@@ -1,36 +1,37 @@
+
 import joblib
 import tensorflow as tf
-<<<<<<< HEAD
-=======
 import pandas as pd
-
-from src.feature_engineering import (
-    load_data, create_energy_features,
-    create_time_features, create_lag_features,
-    create_rolling_features,
-)
->>>>>>> feat/fastapi-integration
 
 from pathlib import Path
 
+from src.feature_engineering import (
+    load_data,
+    create_energy_features,
+    create_time_features,
+    create_lag_features,
+    create_rolling_features,
+)
+
 model_path = Path("models/lstm_final_top10_model.keras")
 preprocessing_path = Path("models/lstm_final_top10_preprocessing.joblib")
+
 
 def load_model_artifacts():
     model = tf.keras.models.load_model(model_path)
     preprocessing = joblib.load(preprocessing_path)
 
-<<<<<<< HEAD
     return model, preprocessing
-=======
-    return model, preprocessing
+
 
 def prepare_latest_features(feature_columns, lookback):
     df = load_data()
     df["measured_at"] = pd.to_datetime(df["measured_at"])
+
     df = (
         df.drop_duplicates(subset=["measured_at"])
-        .sort_values("measured_at").reset_index(drop=True)
+        .sort_values("measured_at")
+        .reset_index(drop=True)
     )
 
     df = create_time_features(df)
@@ -47,15 +48,14 @@ def prepare_latest_features(feature_columns, lookback):
 
     latest_rows = df.tail(lookback).copy()
 
-    # ensuring the latest rows are in chronological order
+    # Ensure the latest rows are in chronological order
     intervals = latest_rows["measured_at"].diff().dropna()
 
     if not (intervals == intervals.iloc[0]).all():
-        raise ValueError(
-            "Latest rows have irregular time intervals"
-        )
-    
+        raise ValueError("Latest rows have irregular time intervals")
+
     return latest_rows
+
 
 def generate_forecast(model, preprocessing):
     X_scaler = preprocessing["X_scaler"]
@@ -67,14 +67,14 @@ def generate_forecast(model, preprocessing):
 
     forecast_origin = latest_rows["measured_at"].iloc[-1]
     target_timestamp = forecast_origin + pd.Timedelta(hours=1)
-    
+
     X_latest = latest_rows[feature_columns]
     X_scaled = X_scaler.transform(X_latest)
 
-    # reshaping for LSTM input
+    # Reshape for LSTM input
     X_sequence = X_scaled.reshape(
-        1, lookback, len(feature_columns) 
-        )
+        1, lookback, len(feature_columns)
+    )
 
     scaled_prediction = model.predict(X_sequence, verbose=0)
 
@@ -90,4 +90,3 @@ def generate_forecast(model, preprocessing):
         "features": len(feature_columns),
         "lookback_steps": lookback,
     }
->>>>>>> feat/fastapi-integration

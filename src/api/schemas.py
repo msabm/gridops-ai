@@ -14,3 +14,13 @@ class ForecastResponse(BaseModel):
     lookback_steps: int
 
 # this will produce consistend JSON output for the API endpoint
+
+class ModelInfoResponse(BaseModel):
+    model: str
+    forecast_horizon: str
+    features: int
+    lookback_steps: int
+    mae: float
+    rmse: float
+    r2: float
+    mape: float
