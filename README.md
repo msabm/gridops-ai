@@ -324,6 +324,14 @@ gridops-ai/
 
 The tree lists the main project files and omits generated folders such as `.venv`, `__pycache__`, `.pytest_cache`, `mlruns`, and local database files where appropriate. Adjust the tree if your current repository differs.
 
+## Limitations
+
+- The forecasting model is evaluated on a single historical dataset from Tetouan City.
+- The Top 10 feature configuration was selected using experiments on the same chronological test period, so its reported metrics are not an independent estimate of generalisation performance.
+- The API uses historical PostgreSQL measurements rather than a live electricity data feed.
+- Model performance may vary across different regions, demand profiles, and operating conditions.
+
+
 ## Project Status
 
 ### Completed
