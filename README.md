@@ -209,6 +209,19 @@ The API loads the trained model and its preprocessing artefacts when the applica
 6. Generates a one-hour-ahead demand forecast.
 7. Returns the forecast and associated metadata as JSON.
 
+### API Error Handling
+
+The API validates the availability and structure of historical data before generating forecasts.
+
+Potential failure scenarios include:
+
+- Insufficient historical observations to construct the 144-step input sequence.
+- Irregular measurement intervals in the latest observations.
+- Database connectivity issues preventing historical data retrieval.
+- Model or preprocessing artefacts failing to load during application startup.
+
+These scenarios are important considerations for reliable model serving and are part of the planned API robustness improvements.
+
 ### API Endpoints
 
 | Method | Endpoint | Description |
